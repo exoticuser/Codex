@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vega Extension Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-content">
+          <span class="pill">Extension Studio</span>
+          <h1>Vega Extension Hub</h1>
+          <p>
+            Browse providers, explore catalogs, and load posts with a modern
+            dashboard that connects directly to extension logic.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Quick Actions</h2>
+          <button id="refreshProviders" class="primary">Refresh Providers</button>
+          <button id="clearCache" class="ghost">Clear Cache</button>
+          <div class="status" id="cacheStatus">Cache: --</div>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Provider Selection</h3>
+          <p>Choose a provider to load catalog filters and browse content.</p>
+        </div>
+        <div class="panel-body">
+          <label class="field">
+            <span>Provider</span>
+            <select id="providerSelect"></select>
+          </label>
+          <label class="field">
+            <span>Catalog Filter</span>
+            <select id="filterSelect"></select>
+          </label>
+          <label class="field">
+            <span>Page</span>
+            <input id="pageInput" type="number" min="1" value="1" />
+          </label>
+          <button id="loadPosts" class="primary">Load Posts</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Search</h3>
+          <p>Search within the selected provider if supported.</p>
+        </div>
+        <div class="panel-body">
+          <label class="field full">
+            <span>Search Query</span>
+            <input id="searchInput" type="text" placeholder="Search for a title" />
+          </label>
+          <button id="searchPosts" class="secondary">Search</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Posts</h3>
+            <p>Select a post to view metadata and streaming links.</p>
+          </div>
+          <div class="panel-body list" id="postsList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Metadata</h3>
+            <p>Details and link groups for the selected post.</p>
+          </div>
+          <div class="panel-body" id="metaPanel">
+            <div class="empty">Pick a post to load metadata.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Streams</h3>
+          <p>Available stream links for the chosen episode or direct link.</p>
+        </div>
+        <div class="panel-body list" id="streamList">
+          <div class="empty">Load metadata to see stream options.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Player</h3>
+          <p>Stream playback powered by Player.js.</p>
+        </div>
+        <div class="panel-body">
+          <div id="playerWrapper" class="player-wrapper">
+            <div class="empty">Select a stream to start playback.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://recklessevadingdriver.github.io/Player/playerjs.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
